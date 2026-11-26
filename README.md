@@ -48,7 +48,19 @@ Windows 桌面工具：**截图标注 + 屏幕录制 + 截图 OCR 翻译**，全
 
 ## 二、快速开始
 
-### 方式 A：直接运行源码（开发/调试）
+### 方式 A：直接下载便携版（推荐，普通用户）
+
+到 [Releases](https://github.com/MengXingXiaoMing/mengxing-capture/releases) 下载
+`MengXingCapture-portable-v0.1.0.zip`（约 220 MB），解压后双击 `MengXingCapture.exe` 即可，
+**不需要安装 Python，也不需要联网**：
+
+- 已内置 Python 运行时、PyQt6、离线 OCR 模型、ffmpeg、WASAPI 录音组件
+- 受体积限制没有内置 Argos 语言包：联网时到「设置 → Argos 离线语言包」点一次「补齐常用语言包」，
+  之后完全离线；也可以导入 `.argosmodel` 或改用 Ollama
+- 解压出来的整个文件夹要放在一起，不要只拷贝 exe
+- 程序未签名，首次运行若出现 SmartScreen 提示，点「更多信息 → 仍要运行」
+
+### 方式 B：直接运行源码（开发/调试）
 
 要求：Windows 10/11、Python 3.10 – 3.12（推荐 3.11）。
 
@@ -80,7 +92,7 @@ build\run_console.bat
 .venv\Scripts\python.exe main.py --self-test
 ```
 
-### 方式 B：便携版 exe（推荐给普通使用）
+### 方式 C：自己构建便携版 exe（推荐给普通使用）
 
 在一台有网络的电脑上构建一次，得到完全独立的文件夹，拷到任何 Windows 机器双击即用，
 **不需要安装 Python，不写注册表，不改系统环境**：
@@ -98,7 +110,7 @@ powershell -ExecutionPolicy Bypass -File build\build_portable.ps1 -WithModels -W
 - 双击 `MengXingCapture.exe` 或 `Start.bat` 启动
 - 所有数据都写在程序目录的 `userdata\` 下，删掉文件夹即彻底卸载
 
-### 方式 C：无网络的电脑（离线安装包）
+### 方式 D：无网络的电脑（离线安装包）
 
 1. 在有网络的机器上准备依赖包：
 
@@ -112,8 +124,8 @@ powershell -ExecutionPolicy Bypass -File build\build_offline_wheels.ps1 -Downloa
 3. 若目标机器没有 Python，先运行 `vendor\python\python-3.11.9-amd64.exe` 安装。
 4. 双击 `build\install_offline.bat`：自动创建项目内 `.venv` 并从 `vendor\wheels` 离线安装，随后启动。
 
-> 便携版（方式 B）本身已经是离线可用的，只是需要在有网机器上构建。
-> 如果连构建环境都没有，用方式 C 在目标机器本地安装依赖。
+> 便携版（方式 C）本身已经是离线可用的，只是需要在有网机器上构建。
+> 如果连构建环境都没有，用方式 D 在目标机器本地安装依赖。
 
 ---
 
