@@ -11,6 +11,7 @@ userdata/
 vendor/
 dist/
 build/app.ico
+build/MengXingCapture/
 *.spec
 *.zip
 
